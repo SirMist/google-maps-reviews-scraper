@@ -1,220 +1,195 @@
-[Google Maps Reviews Scraper](https://apify.com/solidcode/google-maps-reviews-scraper?fpr=data)
+[Google Maps Reviews Scraper](https://apify.com/thodor/google-maps-reviews-scraper?fpr=data)
 
-# Google Maps Reviews Scraper
+# Google Maps Reviews Scraper & Review Extractor
 
-Extract Google Maps reviews at scale — review text, star ratings, reviewer profiles, owner responses, photos, and Local Guide badges for any place on Google Maps. Supports all sort orders, date filtering, 30+ languages, and 50+ countries. Collect 10 reviews or 50,000 from a single place.
+Scrape Google Maps reviews and Google reviews from any place URL. This Google reviews scraper extracts full text, star ratings, detailed ratings, author profiles, owner responses, and review images. Just paste place URLs and go. Run via API, schedule runs, or integrate with webhooks.
 
-## Features
+Pass one URL or thousands. The scraper fetches reviews concurrently across all places, sorts them however you want, and pushes each review as a separate dataset row, ready to export as JSON, CSV, or Excel.
 
-| **Up to 50,000 reviews per place** | Collect 10, 1,000, or tens of thousands of reviews from any Google Maps listing |
-| --- | --- |
-| **Multiple input methods** | Paste Google Maps URLs, place IDs (ChIJ...), or search by name |
-| **Date-based collection** | Set a start date to collect only recent reviews — stops automatically at older reviews, saving you money |
-| **4 sort options** | Most Relevant, Newest First, Highest Rating, or Lowest Rating |
-| **Rich reviewer data** | Names, profile URLs, photos, review counts, and Local Guide badges |
-| **Owner responses** | Business replies captured alongside the original review |
-| **Review photos** | Photo URLs attached to individual reviews |
-| **30+ languages** | English, Spanish, Japanese, Arabic, and many more |
-| **Lowest price on Apify** | $3.00 per 1,000 reviews with no hidden fees |
+> **Need business data too?** If you want to scrape businesses from Google Maps by search query and location (not just reviews from a place URL), use the [Google Maps Scraper & Lead Extractor](https://apify.com/thodor/google-maps-scraper-with-reviews) instead. It returns names, phone numbers, websites, opening hours, and 60+ attributes per place, with reviews as an optional add-on.
 
-## Use Cases
+## Why use this Google reviews scraper
 
-### Reputation Monitoring and Brand Management
+Google Maps doesn't provide a public reviews API, and the official Places API only returns 5 reviews per place — useless for reputation monitoring, sentiment analysis, or competitor benchmarking. This actor works as a Google reviews scraper and Google reviews API alternative: paste a place URL, get every review, in one dataset row per review.
 
-- Track new reviews across all your locations in one place
-- Monitor competitor review sentiment and trends over time
-- Identify recurring complaints or praise themes for operational improvements
+Common use cases:
 
-### Market Research and Competitive Intelligence
+- **Reputation monitoring**: track reviews across all your locations in one dataset, detect negative trends early
+- **Sentiment analysis**: feed review text into NLP pipelines to measure customer satisfaction at scale
+- **Competitor benchmarking**: compare review volumes, ratings, and detailed scores across competing businesses
+- **Market research**: mine review text to learn what customers value most in a category
+- **Agency reporting**: build white-label review reports for local SEO and reputation management clients
+- **Review response tracking**: monitor which reviews have owner responses and measure response times
 
-- Compare review volumes and ratings across competitors in a market
-- Analyze customer sentiment by category (restaurants, hotels, clinics, etc.)
-- Spot emerging trends from what customers praise or criticize
+## Google Reviews API alternative (get all reviews, not just 5)
 
-### Lead Generation and Sales
+Google's Places API (New) returns a maximum of 5 reviews per place and doesn't let you paginate through older reviews. That's enough for displaying a teaser on a website but useless for any serious analysis work.
 
-- Find businesses with low ratings that could benefit from your service
-- Identify locations with high review volume as potential partnership targets
-- Build prospect lists filtered by rating and review activity
+This actor is a Google Reviews API alternative:
 
-### Academic and Data Science
+- **All reviews per place**: up to ~25,000 per place, not just the first 5
+- **Full review metadata**: detailed category ratings, owner responses, reviewer stats, review images
+- **No API key to manage**: authenticate with your Apify token
+- **By URL, not place ID**: paste the URL from your browser, the scraper extracts the place ID automatically
+- **Concurrent scraping**: pass thousands of URLs, get results fast
+- **JSON, CSV, and Excel export**: direct from the Apify console or via the Dataset API
 
-- Gather large review datasets for NLP and sentiment analysis research
-- Study rating distributions and reviewer behavior patterns
-- Analyze geographic and temporal trends in customer feedback
+For reputation monitoring, sentiment analysis, or any workflow that needs more than a handful of reviews, this actor replaces the Google Places API entirely.
 
-## Getting Started
+## How to scrape Google Maps reviews
 
-### Paste Place URLs
+1. Open Google Maps in your browser and navigate to the place you want to scrape
+2. Copy the URL from your browser's address bar
+3. Paste one or more URLs into the `place_urls` field
+4. Set `max_reviews` to cap the number of reviews per place
+5. Optionally set `language` for localized results
+6. Run the actor and export as JSON, CSV, or Excel
 
-The fastest way to start — paste one or more Google Maps place URLs:
+### Input parameters
+
+| Parameter | Description | Example |
+| --- | --- | --- |
+| Place URLs | Google Maps place URLs to scrape reviews from | `https://www.google.com/maps/place/...` |
+| Max reviews | Maximum reviews to fetch per place | `100`, `500`, `5000` |
+| Language | Language for results | `en`, `nl`, `de`, `ja`, `fr` |
+
+Paste any Google Maps place URL — the scraper extracts the place ID automatically. No need to find IDs manually.
+
+### Use with Python
+
+Call the actor from Python using the Apify SDK:
 
 ```
-{
-    "placeUrls": [
-        "https://www.google.com/maps/place/Eiffel+Tower/@48.8583701,2.2944813"
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_API_TOKEN")
+
+run = client.actor("thodor/google-maps-reviews-scraper").call(run_input={
+    "place_urls": [
+        "https://www.google.com/maps/place/...",
     ],
-    "maxReviewsPerPlace": 100
-}
-```
-
-### Search by Name
-
-Don't have a URL? Search for the place by name:
-
-```
-{
-    "searchQueries": ["Central Park New York", "Sagrada Familia Barcelona"],
-    "maxReviewsPerPlace": 200
-}
-```
-
-### Recent Reviews Only
-
-Collect only reviews from 2024 onwards. The scraper automatically sorts by newest and stops when it reaches reviews older than your date — no wasted compute:
-
-```
-{
-    "placeUrls": ["https://www.google.com/maps/place/..."],
-    "reviewsStartDate": "2024-01-01"
-}
-```
-
-### Multi-Language Reviews
-
-Get reviews displayed in a specific language:
-
-```
-{
-    "searchQueries": ["Tokyo Tower"],
-    "maxReviewsPerPlace": 100,
-    "language": "ja",
-    "countryCode": "JP"
-}
-```
-
-## Input
-
-### Places
-
-| Parameter | Type | Default | Description |
-| --- | --- | --- | --- |
-| `placeUrls` | string[] | `[]` | Google Maps place URLs or place IDs (ChIJ...). Paste one per line. |
-| `searchQueries` | string[] | `[]` | Search queries to find places (e.g., "Eiffel Tower Paris"). One query per line. |
-
-### Options
-
-| Parameter | Type | Default | Description |
-| --- | --- | --- | --- |
-| `maxReviewsPerPlace` | integer | `100` | Maximum reviews to collect per place. Set to 0 to collect all reviews (up to 50,000). |
-| `sortBy` | string | `"relevant"` | Sort order: Most Relevant, Newest First, Highest Rating, or Lowest Rating. |
-| `reviewsStartDate` | string |  | Only collect reviews on or after this date (YYYY-MM-DD). Automatically sorts by newest and stops at the date boundary. |
-| `language` | string | `"en"` | Language for the Google Maps interface. Supports 30+ languages including English, Spanish, French, German, Japanese, Arabic, and more. |
-| `countryCode` | string | Auto-detect | Country context for results. Supports 50+ countries. Leave empty to let Google decide automatically. |
-
-## Output
-
-Each review is returned as a structured JSON object with up to 20 fields:
-
-```
-{
-    "placeName": "Carmine's - Times Square",
-    "placeUrl": "https://www.google.com/maps/place/...",
-    "reviewerName": "Sarah M.",
-    "reviewerUrl": "https://www.google.com/maps/contrib/1234567890",
-    "reviewerPhotoUrl": "https://lh3.googleusercontent.com/...",
-    "isLocalGuide": false,
-    "rating": 5,
-    "reviewText": "Incredible family-style Italian food! The portions are massive and perfect for sharing. We had the vodka rigatoni and chicken parm — both outstanding. Service was attentive even on a busy Saturday night.",
-    "publishedAt": "2 months ago",
-    "publishedAtTimestamp": 1706745600,
+    "max_reviews": 500,
     "language": "en",
-    "responseFromOwnerText": "Thank you for the wonderful review, Sarah! We're so glad you enjoyed the rigatoni. Hope to see you again soon!",
-    "responseFromOwnerDate": "2024-02-15",
-    "reviewPhotoUrls": ["https://lh3.googleusercontent.com/..."],
-    "reviewId": "ChdDSUhNMG9...",
-    "reviewUrl": "https://www.google.com/maps/reviews/data=ChdDSUhNMG9...",
-    "source": "Google",
-    "placeFeatureId": "0x89c259af3367d0f5:0x3bdb6f7c1c5b8b5d"
+})
+
+for review in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(review["stars"], review["name"], review["text"][:80])
+```
+
+Each review is pushed as a separate dataset row. Export the full dataset as JSON, CSV, or Excel from the Apify console, or stream it via the Dataset API.
+
+## Google review data fields: what you get for every review
+
+- Star rating (1-5)
+- Full review text
+- Detailed ratings (Food, Service, Atmosphere, etc.)
+- Publication date (ISO 8601)
+- Relative time ("2 months ago")
+- Reviewer name, photo, profile URL
+- Reviewer stats (number of reviews, Local Guide status)
+- Owner response text + date
+- Review images
+- Review URL (direct link)
+- Likes count
+- Review origin and language context
+
+## Example output
+
+```
+{
+  "place_name": "La Donna Re's",
+  "place_id": "0x89c25d8a10261a7d:0x148b4752f2b99ae2",
+  "place_url": "https://www.google.com/maps/place/La+Donna+Re's/...",
+  "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2pkRmVVVlRhazVo...",
+  "name": "Isatta Bassie",
+  "reviewer_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjVPL1SQ...",
+  "reviewer_id": "109283811363605044639",
+  "reviewer_number_of_reviews": 5,
+  "is_local_guide": false,
+  "reviewer_url": "https://www.google.com/maps/contrib/109283811363605044639/reviews?hl=en",
+  "published_at_date": "2026-01-11T02:01:27Z",
+  "publish_at": "2 months ago",
+  "stars": 5,
+  "text": "10/10! Super friendly staff and everything was delicious. I went in anticipating oxtails but they were out, so I opted for jerk chicken, Mac and cheese and rice and peas...",
+  "text_translated": null,
+  "review_url": "https://www.google.com/maps/reviews/data=...",
+  "review_detailed_rating": [
+    {"category": "Food", "rating": 5},
+    {"category": "Service", "rating": 5},
+    {"category": "Atmosphere", "rating": 5}
+  ],
+  "likes_count": 1,
+  "review_origin": "Google",
+  "response_from_owner_text": null,
+  "response_from_owner_date": null,
+  "review_image_urls": [
+    "https://lh3.googleusercontent.com/geougc-cs/ABOP9puDf15..."
+  ],
+  "review_context": "en"
 }
 ```
 
-### Output Fields
+Each review is a separate dataset row — easy to filter by place, sort by date, or export to spreadsheets.
+
+## Review fields
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `placeName` | string | Name of the reviewed place |
-| `placeUrl` | string | Google Maps URL of the place |
-| `placeFeatureId` | string | Google internal feature ID for the place |
-| `reviewerName` | string | Reviewer's display name |
-| `reviewerUrl` | string | Reviewer's Google Maps profile URL |
-| `reviewerPhotoUrl` | string | Reviewer's profile photo URL |
-| `reviewerNumberOfReviews` | number | Reviewer's total review count (when available) |
-| `reviewerNumberOfPhotos` | number | Reviewer's total photo count (when available) |
-| `isLocalGuide` | boolean | Whether the reviewer is a Local Guide (when available) |
-| `rating` | number | Star rating (1-5) |
-| `reviewText` | string | Full review text |
-| `publishedAt` | string | Relative publish date (e.g., "2 months ago") |
-| `publishedAtTimestamp` | number | Unix timestamp of publication |
-| `language` | string | Language code of the review |
-| `visitedDate` | string | Visited-date label (when available) |
-| `responseFromOwnerText` | string | Business owner's reply text |
-| `responseFromOwnerDate` | string | Date the owner replied (YYYY-MM-DD) |
-| `reviewPhotoUrls` | string[] | Photos attached to the review |
-| `reviewId` | string | Unique review identifier |
-| `reviewUrl` | string | Direct link to the review |
-| `source` | string | Upstream review source label (when present) |
+| `place_name` | `string` | Name of the place this review belongs to |
+| `place_id` | `string` | Google Maps hex place ID |
+| `place_url` | `string` | Original input URL |
+| `review_id` | `string` | Unique review identifier |
+| `name` | `string` | Reviewer name |
+| `reviewer_photo_url` | `string` | Reviewer profile photo |
+| `reviewer_id` | `string` | Reviewer Google ID |
+| `reviewer_number_of_reviews` | `int` | Total reviews by this reviewer |
+| `is_local_guide` | `boolean` | Whether reviewer is a Local Guide |
+| `reviewer_url` | `string` | Link to reviewer's profile |
+| `published_at_date` | `string` | ISO 8601 publication date |
+| `publish_at` | `string` | Relative time ("2 months ago") |
+| `stars` | `int` | Star rating (1-5) |
+| `text` | `string` | Full review text (null if rating-only) |
+| `text_translated` | `string` | Translated text (when available) |
+| `review_url` | `string` | Direct link to the review |
+| `review_detailed_rating` | `{category, rating}[]` | Per-aspect ratings (Food, Service, etc.) |
+| `likes_count` | `int` | Number of likes on the review |
+| `review_origin` | `string` | Where the review came from |
+| `response_from_owner_text` | `string` | Owner's reply (null if none) |
+| `response_from_owner_date` | `string` | When the owner replied |
+| `review_image_urls` | `string[]` | Photos attached to the review |
+| `review_context` | `string` | Language code of the review |
 
-## Tips for Best Results
+## FAQ
 
-### Choosing a Sort Order
+**What URLs are supported?**
+Any Google Maps place URL that contains a place ID. Just copy the URL from your browser when viewing a place on Google Maps.
 
-- **Most Relevant** (default) — Google's ranking based on recency, helpfulness, and rating
-- **Newest First** — Best for monitoring recent feedback or tracking trends over time
-- **Highest Rating** — Returns 5-star reviews first, then 4-star, etc. Set a low `maxReviewsPerPlace` to get mostly positive reviews
-- **Lowest Rating** — Returns 1-star reviews first, useful for finding complaints and pain points
+**How many reviews can I fetch?**
+Set `max_reviews` to however many you need per place. The scraper paginates automatically. Google's API returns up to ~25,000 reviews per place — for places with more reviews than that, you'll get the most recent 25k.
 
-### Maximizing Coverage
+**What output formats are available?**
+Results are available as JSON, CSV, and Excel. You can also export directly to Google Sheets via the Apify platform.
 
-- Set `maxReviewsPerPlace` to `0` to collect up to 50,000 reviews
-- Use `reviewsStartDate` to collect only recent reviews — the scraper stops at your date boundary, saving compute costs
-- For precise rating filtering, export all reviews and filter by the `rating` field in your spreadsheet or downstream tool
+**What if a place has no reviews?**
+The scraper will simply return 0 results for that place and move on to the next one.
 
-### Working with Multiple Places
+**Are there rate limits?**
+No artificial limits. The scraper handles multiple places concurrently with automatic retry logic.
 
-- Mix URLs and search queries in the same run
-- Each place is processed sequentially with automatic pacing
-- Failed places are skipped without stopping the run — check the log for details
+**Is there a Google Reviews API?**
+Google's Places API (New) includes reviews, but only returns 5 per place, with no pagination. This actor works as a Google Reviews API alternative: paste a place URL and get all reviews (up to ~25,000 per place), with full metadata including detailed category ratings, owner responses, and review images.
 
-### Large-Scale Collection
+**How is this different from your Google Maps Scraper?**
+The Google Maps Scraper takes a search query and location (like "restaurants in Brooklyn") and returns every matching business. This Reviews Scraper takes a place URL as input and returns every review for that specific place. Use them together: scrape a market with the Maps Scraper to get place URLs, then pass those URLs to the Reviews Scraper for deep review analysis.
 
-- Use **residential proxies** for best success rates on large runs
-- For places with 10,000+ reviews, consider splitting across multiple runs with different sort orders
-- Results are pushed to your dataset as they're collected — no need to wait for the full run to finish
+**Can I use this Google reviews scraper with Python?**
+Yes. Call the actor using the Apify SDK (`apify-client`). See the Python example above. No Google API key needed.
 
-## Pricing
+**Can I export Google reviews to CSV or Excel?**
+Yes. All Apify datasets export to JSON, CSV, Excel, XML, RSS, and HTML from the console, or via the Dataset API. Each review is a separate row, so you can filter, sort, and analyze directly in a spreadsheet.
 
-**$3.00 per 1,000 reviews** — among the lowest prices on Apify for Google Maps review data.
+**Does it scrape reviewer profiles and photos?**
+Yes. Every review includes the reviewer's name, profile photo URL, profile link, total review count, and Local Guide status. Use this to filter reviews by reviewer credibility or to analyze reviewer patterns.
 
-| Reviews | Cost |
-| --- | --- |
-| 100 | $0.30 |
-| 1,000 | $3.00 |
-| 10,000 | $30.00 |
-| 100,000 | $300.00 |
-
-Platform fees (compute, proxy, storage) are additional and depend on your Apify plan.
-
-## Integrations
-
-Export your data in JSON, CSV, Excel, XML, or RSS formats. Connect to 1,500+ apps:
-
-- **Zapier** / **Make** / **n8n** — Workflow automation
-- **Google Sheets** — Direct spreadsheet export
-- **Slack** / **Email** — Notifications when new results are ready
-- **Webhooks** — Custom API integrations
-- **Apify API** — Full programmatic access for scheduling, monitoring, and data retrieval
-
-## Legal and Ethical Use
-
-This actor is designed for legitimate reputation monitoring, market research, and competitive intelligence. Users are responsible for complying with applicable laws and Google's Terms of Service. Do not use collected data for spam, harassment, or any illegal purpose.
+**Can I use this for sentiment analysis?**
+Yes. The full review text field is extracted cleanly without HTML, ready to feed into NLP pipelines, sentiment analysis tools, or LLM prompts for batch analysis.
