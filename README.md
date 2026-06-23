@@ -1,264 +1,444 @@
-[Google Maps Reviews Scraper](https://apify.com/kaix/google-maps-reviews-scraper?fpr=data)
+[Google Maps Reviews Scraper](https://apify.com/harvestlab/google-maps-reviews-scraper?fpr=data)
 
-Extract Google Maps reviews with full detail: ratings, text with translations, review photos with GPS coordinates, author profiles with Local Guide data, owner responses with edit timestamps, and structured survey ratings for restaurants, hotels, and attractions.
+> **Part of the harvestlab MCP suite** - 36 RAG-ready, AI-agent-payment-ready Apify actors covering ecommerce, social, travel, news, jobs, EU B2B, dev-tools, and government data. [See the full suite](https://apify.com/harvestlab)
 
-Paste a Google Maps place URL and hit Run.
+Stop paying $299/mo for reputation management platforms that lock you into dashboards you barely use. Get Google Maps reviews at **$0.0003 each** - 33% cheaper than the leading Apify competitor - with AI sentiment analysis, topic extraction, and owner-reply capture built in. No monthly minimum. Pay only for what you scrape.
 
-## Use cases
+---
 
-- Track new reviews, ratings, and owner responses across your locations over time
-- Compare review sentiment, ratings, and recurring complaints between competitors
-- Extract review text with language detection and translations for NLP pipelines
-- Analyze structured survey data (food/service/atmosphere ratings) across restaurants in an area
-- Extract customer photos with GPS coordinates, AI descriptions, and upload dates
-- Monitor how businesses respond to reviews, including edit timestamps
+## Key Features
 
-## Why this scraper?
+- **3 scraping modes**: keyword search to find places, direct place URL for targeted review extraction, and full place details with enriched metadata
+- **AI sentiment analysis** (optional): per-review sentiment scores, topic tags, and per-place aggregated insight summaries via 5 LLM providers
+- **Full place data**: name, rating, review count, address, phone, website, opening hours, price level, GPS coordinates, place ID
+- **Rich review data**: reviewer name, star rating, full text (with "More" expansion), date, owner reply text and date, Local Guide level, photo and like counts
+- **Flexible sorting**: newest, most relevant, highest rating, lowest rating - configurable per run
+- **Residential proxy built in**: pre-configured for Apify Residential proxy to bypass Google's datacenter IP blocks
+- **Webhook-ready**: connect n8n, Make, or Zapier to fire alerts when runs complete
 
-|  | This scraper | Google Places API | SerpApi | Outscraper | Bright Data |
-| --- | --- | --- | --- | --- | --- |
-| **Fields per review** | 39 fixed + photos + survey | ~10 | ~20 | ~25 | ~26 |
-| **Cost per 1,000 reviews** | ~$0.50 (platform compute) | ~$5,000 (5 reviews max) | $0.50-3.13 | $1-3 | $2.50 |
-| **Max reviews per place** | Unlimited | 5 | Unlimited | Unlimited | Pre-collected dataset |
-| **Review photos** | URLs + GPS + AI descriptions + dates | No | No | URL only | No |
-| **Author profiles** | 12 fields (Local Guide level, badge, counts) | Name + avatar | Name + boolean isLocalGuide | Name + avatar | Name + boolean |
-| **Owner responses** | Text + translation + published + edited | No | Text + published + edited | Text + published | Text + published |
-| **Structured survey data** | Yes (food/service/rooms/atmosphere) | No | Yes | No | No |
-| **Translations** | Text + language codes + language names | Original + text only | Text + codes | No | No |
-| **Date filtering** | Yes, with early-stop on newest sort | No | No | Yes | Via custom order |
+---
 
-What's unique to this scraper:
+## Competitor Comparison
 
-- Review photo GPS coordinates and AI descriptions - latitude, longitude, AI captions, and upload dates per photo. No other scraper extracts these.
-- 12-field author profiles - Local Guide level number, contribution counts, badge labels, guide profile flag. Others return a boolean at best.
-- Human-readable language names - returns "Vietnamese" and "English" alongside "vi" and "en".
-- Generic survey parser - automatically extracts structured ratings and free-text tips for any place type (restaurants, hotels, attractions, parks).
+Why pay a monthly subscription for data you can pull on demand?
 
-## What data do you get?
+| Tool | Pricing | AI Sentiment | Search Mode | Full Place Detail |
+| --- | --- | --- | --- | --- |
+| **This actor** | **$0.0003/review** | **Yes** | **Yes** | **Yes** |
+| Leading Apify competitor | $0.00045/review | No | Yes | Partial |
+| ReviewTrackers | ~$49/mo (limited reviews) | Basic | No | No |
+| Podium | $289/mo | No | No | No |
+| Birdeye | $299/mo | Add-on cost | No | No |
+| Reputation.com | $500+/mo | Add-on cost | No | No |
+| Yotpo | $199/mo | Limited | No | No |
+| Google Maps Platform API | $0.017/request | No | Yes | Yes |
+| DataForSEO | $1.50/1,000 pages | No | Yes | Partial |
+| Outscraper | $0.004-$0.008/review | No | Yes | Partial |
 
-### Per review (39 fixed fields + dynamic photos and survey data)
+**The math**: 10 places x 100 reviews = 1,000 reviews. This actor: **$0.30**. Podium: **$289/mo** for the same data locked in their dashboard.
 
-- Text: full review text, translated text, original and translated language codes with human-readable names (e.g., "Vietnamese", "English")
-- Rating: 1-5 stars
-- Author (12 fields): name, ID, profile URL, avatar, review count, photo count, contribution count, Local Guide status and level, guide profile flag, badge label
-- Photos (8 fields each): URL, dimensions, GPS coordinates, AI description, upload date
-- Owner response (8 fields): reply text, translated text, language codes, published and last-edited timestamps, relative date
-- Timestamps: published date (ISO 8601), last edited date, relative date, visited-in period with structured year and month
-- Context: review URL, review origin, engagement likes count
-- Survey data (dynamic, varies by place type):
+---
 
-- Restaurants: meal type, price per person, order type, food/service/atmosphere ratings, tips
-- Hotels: trip type, travel group, rooms/service/location ratings, hotel highlights
-- Attractions: visit day, wait time, reservations
+## Use Cases
 
-### Per place (66 fields, stored in key-value store)
+### Local SEO Agency - Replace $289/mo Podium Subscription
 
-- Identity: name, place ID, hex ID, categories, description, business type and status, owner name and avatar, claimed status, chain detection
-- Location: full and short address, structured components (street, city, state, postal code, country), latitude/longitude, entrance coordinates, plus code, timezone, area, neighborhood
-- Contact: phone (local + international), website and domain, Google Maps URL, menu link, reservation links
-- Ratings: overall rating, total review count, reviews per rating breakdown, review summary, review highlights, review topics with mention counts, featured reviews
-- Hours: business hours by day, hours status
-- Photos: cover photo, street view URL and panorama ID, place photos with dimensions and captions
-- Amenities: structured amenities with category and availability, hotel amenities, place attributes, place types
-- Other: popular times, typical time spent, hotel stars, price range, price label, knowledge graph ID, CID, related places, sub-destinations
+A local SEO agency managing 50 clients monitors each client's Google Maps reviews weekly. At 200 reviews per client per week: 50 x 200 = 10,000 reviews/week. Cost with this actor: **$3.00/week** vs **$289/mo** for Podium. Annual saving: **$3,456**.
 
-## Quick start
+The AI sentiment layer surfaces which clients are trending negative before ratings drop - enabling proactive outreach rather than reactive crisis management.
 
-Paste a Google Maps place URL:
+### Competitive Intelligence - Find Where Competitors Fail
 
-```
-{
-  "urls": ["https://www.google.com/maps/place/Starbucks+Reserve+Roastery"]
-}
-```
+Pull 500 reviews from every nail salon in a target city. Feed them through AI topic extraction. Surface recurring complaints - "parking," "wait times," "rude staff" - with statistical frequency. Identify the service gaps your business can fill before spending on ads.
 
-Default: 20 reviews, sorted by newest.
+Run this monthly. Track competitor sentiment trends over time. When a previously 4.2-star competitor drops to 3.8, that is a window for a targeted campaign.
 
-### Get more reviews
+### Reputation Monitoring - Early Warning Before Ratings Drop
 
-```
-{
-  "urls": ["https://www.google.com/maps/place/Starbucks+Reserve+Roastery"],
-  "maxReviews": 500
-}
-```
+Schedule weekly runs against your own Google Maps listing. Connect the `webhookUrl` output to a Slack notification via n8n. Get alerted the moment a 1-star review lands. The AI analysis flags which topic it belongs to (food quality, service, wait times) so the right team member gets the alert.
 
-### All reviews for a place
+Set up a dashboard that tracks your 7-day rolling sentiment score alongside your weekly revenue. Correlate review sentiment with bookings to quantify the financial impact of reputation.
 
-Set `maxReviews` to `0` for no limit:
+### Lead Generation - Negative Reviews as Sales Signals
 
-```
-{
-  "urls": ["https://www.google.com/maps/place/Empire+State+Building"],
-  "maxReviews": 0
-}
-```
+Businesses with declining ratings are exactly the customers who need reputation management, review generation software, or agency services. Scrape 4.0-3.5 star businesses in your vertical. Extract their phone numbers and websites. Score leads by review volume and sentiment trajectory.
 
-### Multiple places
+A reputation management agency running this monthly on "restaurants [city]" can build a pipeline of warm leads who have documented, public evidence of the problem your product solves.
 
-Up to 3 places scraped in parallel, each on its own proxy session:
+### Market Research - Validate Before You Invest
 
-```
-{
-  "urls": [
-    "https://www.google.com/maps/place/Starbucks+Reserve+Roastery",
-    "https://www.google.com/maps/place/Empire+State+Building",
-    "https://www.google.com/maps/place/The+Ritz+London"
-  ],
-  "maxReviews": 200
-}
-```
+Before entering a new city or launching a product category, scrape the top 20 businesses in your target niche. AI analysis surfaces what customers consistently love and hate. Combined with rating distribution, this gives you the clearest possible signal of unmet demand - before you spend on lease deposits or inventory.
 
-### Filter by keyword
+Use the `lowest_rating` sort to systematically surface the most critical feedback. These reviews contain the most specific, actionable insight about what the market is missing.
 
-```
-{
-  "urls": ["https://www.google.com/maps/place/The+Capital+Grille"],
-  "searchQuery": "steak",
-  "sort": "relevant"
-}
-```
+### Training Data - Sentiment and NER Datasets
 
-### Filter by date range
+Google Maps reviews are one of the richest public datasets of real-world consumer sentiment. Researchers and ML engineers use them for sentiment classification training, named-entity recognition (business names, locations, products), aspect-based sentiment analysis (reviews mention specific features), and service quality benchmarking studies.
 
-Use `sort: "newest"` for early stopping - scraping stops once reviews fall outside the date range instead of paginating through everything:
+Scrape by category (hotels, hospitals, schools, transport hubs) to build domain-specific training corpora. The AI analysis layer pre-annotates sentiment - giving you silver-labeled data for fine-tuning smaller models.
 
-```
-{
-  "urls": ["https://www.google.com/maps/place/Ueno+Woo+Hotel"],
-  "reviewsNewerThan": "2025-01-01",
-  "reviewsOlderThan": "2025-12-31",
-  "sort": "newest",
-  "maxReviews": 0
-}
-```
+### Hospitality and Travel - Benchmark Before Pricing
 
-## Input
+Hotels, restaurants, and attractions live and die by Google reviews. Before a pricing or renovation decision, scrape the competitive set. Map star ratings against price levels. Identify which amenities drive 5-star reviews in your comp set and which trigger complaints.
+
+The owner reply data reveals how actively competitors manage their reputation. Low owner responsiveness combined with declining ratings is a competitive moat opportunity.
+
+### Real Estate - Neighbourhood Intelligence
+
+Real estate professionals use Google Maps reviews to research neighbourhoods at scale. Scrape reviews of local schools, hospitals, restaurants, gyms, and transport hubs within a defined area. Run AI sentiment to generate a neighbourhood quality score. Build this into property valuation models or buyer briefing packs.
+
+---
+
+## Input Parameters
+
+### Mode and Targets
+
+| Parameter | Type | Default | Description | Example |
+| --- | --- | --- | --- | --- |
+| `mode` | string | `search` | `search` - find places by keyword then extract reviews. `reviews` - scrape reviews from provided place URLs directly. | `"search"` |
+| `searchQuery` | string | - | Keyword + location for search mode. Alias: `q`. | `"coffee shops Berlin"` |
+| `startUrls` | array | - | Google Maps place URLs for reviews mode. | `[{"url": "https://www.google.com/maps/place/..."}]` |
+
+### Scraping Options
+
+| Parameter | Type | Default | Description | Example |
+| --- | --- | --- | --- | --- |
+| `maxPlaces` | integer | 10 | Max places to scrape in search mode (max: 50). Alias: `maxResults`. | `20` |
+| `maxReviewsPerPlace` | integer | 50 | Max reviews per place (max: 500). | `200` |
+| `sortReviewsBy` | string | `newest` | Review order: `newest`, `relevant`, `highest_rating`, `lowest_rating`. | `"lowest_rating"` |
+| `language` | string | `en` | Language code for reviews. | `"de"` |
+
+### AI Analysis (optional)
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| **urls** | string[] | required | Google Maps place URLs |
-| **maxReviews** | integer | 20 | Max reviews per place. Set to 0 for no limit. |
-| **sort** | string | newest | `relevant`, `newest`, `highest`, or `lowest` |
-| **searchQuery** | string | - | Only return reviews containing this keyword |
-| **reviewsNewerThan** | date | - | Only return reviews after this date (ISO 8601). With `sort=newest`, stops early. |
-| **reviewsOlderThan** | date | - | Only return reviews before this date. Combine with `reviewsNewerThan` for a range. |
-| **language** | string | en | Language code (e.g. `es`, `ja`, `de`). Affects which translations Google returns. |
-| **region** | string | US | Country/region code (e.g. `JP`, `DE`). Affects regional content and availability. |
-| **proxyConfiguration** | object | Apify proxy | Proxy settings. Residential proxies recommended. |
+| `enableAiAnalysis` | boolean | `false` | Run AI sentiment and topic analysis on reviews. Charged $0.005 per place analysed. |
+| `llmProvider` | string | `openrouter` | AI provider: `openrouter`, `anthropic`, `google`, `openai`, `ollama`. |
+| `llmModel` | string | - | Override the default model. Leave empty for recommended default per provider. |
+| `openrouterApiKey` | string | - | Set here or via `OPENROUTER_API_KEY` env var. Get at openrouter.ai/keys |
+| `anthropicApiKey` | string | - | Set here or via `ANTHROPIC_API_KEY` env var. |
+| `googleApiKey` | string | - | Set here or via `GOOGLE_API_KEY` env var. |
+| `openaiApiKey` | string | - | Set here or via `OPENAI_API_KEY` env var. |
+| `ollamaBaseUrl` | string | - | Ollama server URL (default: `http://localhost:11434`). Self-hosted, no API key. |
 
-## Sample output
+### Proxy
 
-Each review is a JSON object in the default dataset. This is real output from a hotel scrape:
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `proxyConfiguration` | object | Residential proxies strongly recommended. Defaults to Apify Residential. |
+
+---
+
+## Output Schema
+
+Three item types are pushed to the dataset.
+
+### Place item (`type: "place"`)
 
 ```
 {
-  "place": {
-    "name": "Ueno Woo Hotel",
-    "placeId": "ChIJs0ZTJXyPGGAR3nco_Lv_q1Q",
-    "address": "Ueno Woo Hotel, 2 Chome-4-1 Higashiueno, Taito City, Tokyo 110-0015, Japan",
-    "googleMapsUri": "https://www.google.com/maps/preview/place/Ueno+Woo+Hotel,+2+Chome-4-1+Higashiueno,+Taito+City,+Tokyo+110-0015,+Japan/@35.7087565,139.7811978,3240a,13.1y/data=!4m2!3m1!1s0x60188f7c255346b3:0x54abffbbfc2877de"
-  },
-  "reviewId": "ChZDSUhNMG9nS0VJQ0FnSURiZzZ6M1JnEAE",
-  "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSURiZzZ6M1JnEAE!2m1!1s0x0:0x54abffbbfc2877de!3m1!1s2@1:CIHM0ogKEICAgIDbg6z3Rg%7C%7C?hl=en",
-  "publishedAt": "2024-08-08T17:27:27.065Z",
-  "lastEditedAt": null,
-  "relativeDate": "a year ago",
-  "text": "Piccolo hotel moderno e dallo stile minimale, vicino alla metropolitana Inaricho, in una posizione strategica fra Ueno e il famoso tempio Sensō-ji...",
-  "textTranslated": "A small, modern, minimalist hotel near the Inaricho subway station, conveniently located between Ueno and the famous Sensō-ji temple...",
-  "language": "it",
-  "originalLanguage": "it",
-  "translatedLanguage": "en",
-  "rating": 3,
-  "reviewOrigin": "Google",
-  "originalLanguageName": "Italian",
-  "translatedLanguageName": "English",
-  "visitedIn": null,
-  "visitedYear": null,
-  "visitedMonth": null,
-  "author": {
-    "name": "Brian Wilson",
-    "id": "100389180161670536428",
-    "url": "https://www.google.com/maps/contrib/100389180161670536428?hl=en",
-    "avatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVdGydNCPTkdOmXayDjZtQ24v6g7u4FWUmP0PSRDV3ju4zBbeE",
-    "profileUrl": "https://www.google.com/maps/contrib/100389180161670536428/reviews?hl=en",
-    "reviewCount": 123,
-    "photoCount": 132,
-    "isLocalGuide": true,
-    "localGuideLevel": 6,
-    "hasGuideProfile": true,
-    "contributionCount": 0,
-    "badgeLabel": "Local Guide · 123 reviews"
-  },
-  "photos": [
-    {
-      "id": "CIHM0ogKEICAgIDbg6z3pgE",
-      "url": "https://lh3.googleusercontent.com/geougc-cs/ABOP9psizfVhOLr8k7ezluy-mjI6WEvXGM6WkdVtzp8UQISoDRuSJ_VhjQ9FjGWdslFEQysW5Mh4ncq0IiKD3gDm4D5bqrIUnpD2IbarVarZLvjiA5Xnxx-c8ar32zZZAkSlmCnH8C9cRQ",
-      "width": 4032,
-      "height": 3024,
-      "latitude": 35.708756482610134,
-      "longitude": 139.78119781992504,
-      "aiDescription": null,
-      "uploadedAt": "2024-08-08T17:00:00.000Z"
-    }
-  ],
-  "details": {
-    "tripType": "Vacation",
-    "travelGroup": "Couple",
-    "rooms": 2,
-    "service": 3,
-    "location": 4
-  },
-  "ownerResponse": {
-    "text": "Thank you for sharing your feedback! We're glad you found our hotel's location convenient and our staff friendly...",
-    "textTranslated": null,
-    "language": "en",
-    "originalLanguage": null,
-    "translatedLanguage": null,
-    "publishedAt": "2024-08-10T05:16:21.000Z",
-    "lastEditedAt": null,
-    "relativeDate": "a year ago"
-  },
-  "engagement": {
-    "likes": 0
-  },
-  "meta": {
-    "scrapedAt": "2026-04-07T07:34:15.504Z"
-  }
+  "type": "place",
+  "url": "https://www.google.com/maps/place/...",
+  "placeId": "ChIJ1234abcd5678",
+  "name": "Cafe Einstein Stammhaus",
+  "category": "Cafe",
+  "rating": 4.2,
+  "reviewCount": 1847,
+  "address": "Kurfurstenstrasse 58, 10785 Berlin, Germany",
+  "phone": "+49 30 2639192",
+  "website": "https://www.cafeeinstein.com",
+  "priceLevel": "$$",
+  "openingHours": ["Monday: 7:00 AM - 10:00 PM", "Tuesday: 7:00 AM - 10:00 PM"],
+  "coordinates": {"lat": 52.5074, "lng": 13.3553},
+  "scrapedAt": "2026-04-27T14:22:00Z"
 }
 ```
 
-## Performance
+### Review item (`type: "review"`)
 
-- ~2,000 reviews per minute
-- 256 MB memory default - lightweight HTTP-only, no browser
-- Reviews streamed to dataset per page - constant memory regardless of total review count
+```
+{
+  "type": "review",
+  "url": "https://www.google.com/maps/place/...",
+  "placeName": "Cafe Einstein Stammhaus",
+  "reviewId": "ChIJabc123...",
+  "reviewer": "Maria S.",
+  "reviewerLocalGuideLevel": 5,
+  "reviewerReviewCount": 142,
+  "rating": 5,
+  "reviewText": "Wonderful old-Vienna atmosphere. The apfelstrudel is the best in Berlin. Staff are friendly and attentive.",
+  "reviewDate": "2026-03-15",
+  "photosCount": 3,
+  "likesCount": 12,
+  "ownerReply": "Thank you so much, Maria! We look forward to welcoming you again.",
+  "ownerReplyDate": "2026-03-16",
+  "aiSentiment": "positive",
+  "aiSentimentScore": 0.94,
+  "aiTopics": ["atmosphere", "food quality", "service"],
+  "llmProvider": "openrouter",
+  "llmModel": "google/gemini-2.0-flash-001",
+  "scrapedAt": "2026-04-27T14:22:05Z"
+}
+```
 
-## Output
+### AI analysis item (`type: "ai_analysis"`)
 
-- **Default dataset** - one row per review with place context (name, placeId, address, googleMapsUri)
-- **Key-value store** - one entry per place (`place-{placeId}`) with all 66 fields plus rating breakdown
+Emitted once per place when `enableAiAnalysis: true`, after all reviews for that place are scraped:
 
-## FAQ
+```
+{
+  "type": "ai_analysis",
+  "url": "https://www.google.com/maps/place/...",
+  "placeName": "Cafe Einstein Stammhaus",
+  "reviewsAnalysed": 50,
+  "analysis": {
+    "overall_sentiment": "positive",
+    "average_sentiment_score": 0.81,
+    "sentiment_distribution": {"positive": 74, "neutral": 18, "negative": 8},
+    "top_positive_topics": ["atmosphere", "food quality", "location"],
+    "top_negative_topics": ["wait times", "pricing"],
+    "key_themes": ["historic ambiance", "traditional pastries", "weekend crowding"],
+    "owner_responsiveness": "high",
+    "key_insights": [
+      "Highly regarded for historic ambiance and traditional Viennese pastries",
+      "Weekend wait times are the primary friction point for otherwise loyal customers",
+      "Price point slightly above Berlin average but accepted by most regulars"
+    ],
+    "competitive_strengths": ["unique historic setting", "consistent food quality"],
+    "improvement_areas": ["weekend reservation system", "table turnover speed"]
+  },
+  "scrapedAt": "2026-04-27T14:22:10Z"
+}
+```
 
-### How many reviews can I scrape?
+---
 
-No hard limit. Set `maxReviews` to 0 for unlimited. Reviews stream to the dataset per page, so memory stays constant.
+## Pricing
 
-### Where is the full place data?
+This actor uses **pay-per-event** pricing - you pay only for what you scrape.
 
-In the key-value store under `place-{placeId}`. Each review row has a slim place object (4 fields) for identification. Access the full 66 fields via the Apify dashboard or API.
+| Event | Price | Trigger |
+| --- | --- | --- |
+| `place-scraped` | $0.0002 | Each place with name, rating, address extracted |
+| `review-scraped` | $0.0003 | Each review extracted (text, rating, owner reply) |
+| `ai-analysis-completed` | $0.005 | Per place when AI analysis is run |
 
-### Does it work for non-English reviews?
+**Cost examples**:
 
-Yes. Reviews are returned in their original language. When Google provides translations, you get both the original and translated text with language names. Set `language` and `region` to control which translations Google returns (e.g. `language: "ja"`, `region: "JP"` for Japanese).
+- 5 places x 100 reviews: 5 place events ($0.001) + 500 review events ($0.15) = **$0.151**
+- 20 places x 50 reviews: 20 place events ($0.004) + 1,000 review events ($0.30) = **$0.304**
+- 20 places x 50 reviews + AI analysis: $0.304 + 20 x $0.005 = **$0.404**
+- Full category sweep - 50 places x 200 reviews: 50 place events ($0.010) + 10,000 review events ($3.00) = **$3.01**
 
-## Troubleshooting
+No monthly minimum. No seat licenses. No dashboard fees.
 
-- 0 reviews returned - proxy IP blocked by Google. Use residential proxies instead of datacenter.
-- Fewer reviews than expected - Google may not serve all reviews. Date-filtered scrapes skip reviews without timestamps. Try without filters to verify.
+---
+
+## AI Sentiment Analysis
+
+When `enableAiAnalysis` is enabled, the actor processes reviews through your chosen LLM to extract:
+
+- **Per-review**: sentiment label (`positive`/`neutral`/`negative`), numerical score (0.0-1.0), topic tags
+- **Per-place aggregate**: sentiment distribution, top positive and negative themes, owner responsiveness score, competitive strengths, improvement areas, and a human-readable insight summary
+
+### Supported AI Providers
+
+| Provider | Default Model | Setup |
+| --- | --- | --- |
+| **OpenRouter** (recommended) | `google/gemini-2.0-flash-001` | Set `openrouterApiKey` or `OPENROUTER_API_KEY` env var. Access to 300+ models including GPT-4o, Claude, Gemini. |
+| **Anthropic** | `claude-sonnet-4-20250514` | Set `anthropicApiKey` or `ANTHROPIC_API_KEY` env var. Highest accuracy on nuanced reviews. |
+| **Google AI** | `gemini-2.0-flash` | Set `googleApiKey` or `GOOGLE_API_KEY` env var. Fast and cost-efficient. |
+| **OpenAI** | `gpt-4o-mini` | Set `openaiApiKey` or `OPENAI_API_KEY` env var. |
+| **Ollama** | `llama3.1` | Set `ollamaBaseUrl` (default: `http://localhost:11434`). Self-hosted, no API key required. |
+
+**Cost tip**: OpenRouter with Gemini Flash processes thousands of review batches per dollar. For production pipelines where accuracy matters most, use Anthropic Claude.
+
+---
+
+## Technical Details
+
+### Playwright Architecture
+
+Google Maps is a fully JavaScript-rendered SPA. The actor uses **Playwright** (headless Chromium) to interact with the live page - scrolling the results list, clicking review tabs, expanding truncated review text, and capturing dynamically loaded content. This approach handles the JavaScript rendering that simple HTTP scrapers cannot.
+
+Key implementation details:
+
+- **Consent banner handling**: Automatically dismisses the EU GDPR consent overlay when present - no manual intervention needed for EU IP ranges
+- **Dynamic selectors**: Uses multiple fallback selectors (ARIA labels, `data-*` attributes, role attributes) because Google Maps CSS class names change frequently without notice
+- **Review scrolling**: Scrolls the reviews panel progressively until `maxReviewsPerPlace` reviews are captured or the end of the list is reached
+- **"More" button expansion**: Automatically clicks the "More" link to expand truncated review texts before capturing
+- **Sort support**: Navigates to the correct sort order before scraping so you get the newest (or lowest-rated) reviews first
+- **Deduplication**: Uses review IDs and text hashing to prevent duplicate reviews across scroll rounds
+
+### Rate Limiting and Proxy
+
+The actor uses `max_concurrency=1` to avoid triggering Google's per-IP rate limits. Concurrent requests from the same IP are reliably blocked. With residential proxy rotation enabled, the actor receives a fresh IP per page navigation, largely mitigating this constraint.
+
+**Success rate**: With residential proxies enabled, typical success rates are 95%+. Without proxies or with datacenter IPs, expect CAPTCHAs and consent-page redirects.
+
+### Review Date Handling
+
+Google Maps displays relative dates ("2 months ago", "a year ago") rather than exact timestamps. The actor converts these to approximate ISO 8601 dates based on the scrape timestamp. Exact publication dates are not available via the public web interface. Use the `reviewDate` field as an approximation with +/- 15 days accuracy for recent reviews.
+
+### Language Filtering
+
+The `language` parameter sets the `hl=` query parameter on Google Maps requests, prompting Google to return reviews in that language where available. It does not filter out reviews in other languages - use the `language` field on output items to filter downstream if strict language filtering is required.
+
+---
 
 ## Limitations
 
-- `maxReviews` is per place, not total across all URLs
-- Results may vary by proxy region
+- **Maximum 500 reviews per place**: The Google Maps web interface does not paginate beyond approximately 500 reviews per sort order. To get broader coverage, run the actor multiple times with different `sortReviewsBy` values (`newest`, `lowest_rating`) and deduplicate by `reviewId`.
+- **Review dates are approximate**: Google shows relative dates, not exact timestamps. Dates are approximated from the scrape time.
+- **Search results capped at ~20 organic results**: Google Maps search returns approximately 20 place cards per query. The `maxPlaces` cap applies on top of this.
+- **Residential proxy required**: Datacenter IPs are blocked by Google. Plan proxy costs accordingly - Apify Residential proxy is billed per GB transferred.
+- **Dynamic selectors**: Google Maps updates its frontend regularly. If you encounter empty results or partial data, check for an updated actor version.
+
+---
+
+## Example Runs
+
+### Search mode - find cafes in Amsterdam and scrape reviews
+
+```
+{
+  "mode": "search",
+  "searchQuery": "coffee shops Amsterdam",
+  "maxPlaces": 5,
+  "maxReviewsPerPlace": 100,
+  "sortReviewsBy": "newest",
+  "proxyConfiguration": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] }
+}
+```
+
+Expected output: 5 place items + up to 500 review items.
+
+### Reviews mode - scrape a specific restaurant with AI analysis
+
+```
+{
+  "mode": "reviews",
+  "startUrls": [
+    { "url": "https://www.google.com/maps/place/Noma/@55.6882607,12.5994....." }
+  ],
+  "maxReviewsPerPlace": 200,
+  "sortReviewsBy": "relevant",
+  "enableAiAnalysis": true,
+  "llmProvider": "openrouter",
+  "openrouterApiKey": "sk-or-...",
+  "proxyConfiguration": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] }
+}
+```
+
+Expected output: 1 place item + up to 200 review items + 1 AI analysis item.
+
+### Competitive analysis - scrape lowest-rated reviews to find complaints
+
+```
+{
+  "mode": "search",
+  "q": "pizza restaurants New York",
+  "maxResults": 20,
+  "maxReviewsPerPlace": 50,
+  "sortReviewsBy": "lowest_rating",
+  "enableAiAnalysis": true,
+  "llmProvider": "openrouter",
+  "openrouterApiKey": "sk-or-...",
+  "proxyConfiguration": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] }
+}
+```
+
+Note: `q` is an alias for `searchQuery`, `maxResults` is an alias for `maxPlaces` - both work identically.
+
+### CLI usage (Apify CLI)
+
+```
+apify call YOUR_ACTOR_ID -i '{
+  "mode": "search",
+  "q": "hotels Barcelona",
+  "maxResults": 10,
+  "maxReviewsPerPlace": 50
+}'
+```
+
+---
+
+## Scheduling and Webhooks
+
+Schedule weekly review-pulse runs in Apify Console under Schedules to track rating trends over time. Connect a `webhookUrl` in n8n or Make to fire an alert into Slack, PagerDuty, or your CRM the moment a run finishes.
+
+For reputation monitoring workflows, set up a run that fires when ratings drop below a threshold. The `ai_analysis` items carry the pre-aggregated sentiment summary with numerical scores - easy to threshold in a downstream webhook handler without further processing.
+
+---
+
+## Pair with Other Actors
+
+This actor slots naturally into multi-source reputation and intelligence pipelines:
+
+- **[Trustpilot Scraper](https://apify.com/harvestlab/trustpilot-scraper)** - cross-platform review pair: run both on the same business to compare Google Maps sentiment vs. Trustpilot ratings and surface where scores diverge - often the earliest signal of a PR crisis
+- **[google-maps-eu-scraper](https://apify.com/harvestlab/google-maps-eu-scraper)** - EU counterpart: when you need place discovery across multiple European cities without US-biased results, use the EU actor's OpenStreetMap backend and then enrich with this actor's review pipeline
+- **[Contact Extractor](https://apify.com/harvestlab/contact-extractor)** - local lead enrichment: extract the owner/manager email from the business `website` field and combine with AI sentiment scores for outreach prioritisation (contact the 4-star business losing ground, not the stable 5-star)
+- **[News Monitor](https://apify.com/harvestlab/news-monitor)** - reputation context: pair review sentiment with Google News coverage on the same business name to distinguish organic reputation shifts from media-driven spikes
+
+---
+
+## Use with AI Agents
+
+This actor is **x402-ready** - pay-per-event pricing is compatible with HTTP 402 micropayment flows for autonomous AI agents that self-fund API calls.
+
+The output items are structured for RAG pipelines. The `ai_analysis` items (one per place) are ideal as document chunks - they carry the pre-aggregated summary with sentiment scores, themes, and insights in a single JSON object that can be embedded and retrieved without further preprocessing.
+
+```
+from apify_client import ApifyClient
+from langchain.tools import Tool
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+
+def get_google_maps_reviews(args: dict) -> list[dict]:
+    run = client.actor("harvestlab/google-maps-reviews-scraper").call(run_input={
+        "mode": "search",
+        "searchQuery": args["query"],
+        "maxPlaces": args.get("maxPlaces", 5),
+        "maxReviewsPerPlace": args.get("maxReviews", 50),
+        "enableAiAnalysis": True,
+        "llmProvider": "openrouter",
+        "openrouterApiKey": args.get("openrouterApiKey"),
+    })
+    return list(client.dataset(run["defaultDatasetId"]).iterate_items())
+
+maps_review_tool = Tool(
+    name="google_maps_reviews",
+    description="Get Google Maps reviews and AI sentiment for places matching a keyword + location query.",
+    func=get_google_maps_reviews,
+)
+```
+
+For a LangGraph reputation-monitoring agent, the actor slots in as a `fetch_reviews_node` that fires on a schedule, feeds sentiment deltas to a `summarize_node`, and posts alerts to Slack or email when ratings drop below a threshold.
+
+---
+
+## Legal and Compliance
+
+This actor scrapes publicly available data from Google Maps. Users are responsible for:
+
+- Complying with Google's Terms of Service (google.com/intl/en/policies/terms/)
+- Complying with applicable data protection laws (GDPR, CCPA, etc.) when processing personal data (reviewer names, review text)
+- Ensuring their use case is lawful in their jurisdiction
+
+**GDPR notice**: Reviewer names and review texts may constitute personal data under GDPR. If you operate in the EU/EEA, ensure you have a lawful basis for processing this data and handle it accordingly (data minimisation, retention limits, right to erasure requests).
+
+This actor is intended for legitimate research, business intelligence, and competitive analysis. Users bear sole responsibility for how they use the data collected.
+
+---
+
+## Support
+
+If you encounter issues or have feature requests, open an issue on the actor page or contact us via Apify support.
+
+**Common issues**:
+
+- Empty results: enable residential proxy, verify `proxyConfiguration` is set correctly
+- CAPTCHA redirect: try a different proxy group or verify residential proxy is active
+- Missing reviews: Google may show fewer reviews than `reviewCount` indicates for some sort orders; this is a Google-side limitation
+- AI analysis fails: verify your API key is set correctly in both the input field and the corresponding environment variable
+- Partial place data: Google Maps updates its HTML structure regularly; check for a newer actor version if fields are missing
